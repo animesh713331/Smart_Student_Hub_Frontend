@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import facultyAvatar from '../../assets/faculty_profile_pic.jpg';
 import { Bar, Doughnut, Line } from "react-chartjs-2";
 import {
   Chart as ChartJS,
@@ -24,7 +25,7 @@ ChartJS.register(
 const facultyProfile = {
     name: "Dr. Amit Singh",
     department: "Computer Science Engineering",
-    avatarUrl: "src/assets/faculty_profile_pic.jpg",
+    avatarUrl: facultyAvatar,
 };
 const initialPendingApprovals = [
     { id: 1, student: "Aditya Kumar", activity: "Workshop on Deep Learning", date: "2025-08-01", aiConfidence: 75, docUrl: "https://placehold.co/600x400/261933/ffffff?text=Certificate.pdf" },

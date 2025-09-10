@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from "react";
+import adminAvatar from '../../assets/admin_profile_pic.jpg';
 import { Line, Pie, Bar } from "react-chartjs-2";
+
 import {
   Chart as ChartJS, ArcElement, Tooltip, Legend, CategoryScale,
   LinearScale, PointElement, LineElement, BarElement, Title
@@ -15,7 +17,7 @@ ChartJS.register(
 const adminProfile = {
     name: "Institute",
     role: "Admin",
-    avatarUrl: "src/assets/admin_profile_pic.jpg",
+    avatarUrl: adminAvatar,
 };
 const mockUsers = {
     students: [

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Pie, Line } from "react-chartjs-2";
 import portfolioQrImage from '../../assets/web_portfolio_qr.png';
+import studentAvatar from '../../assets/student_avatar_male.jpg';
 import {
   Chart as ChartJS, ArcElement, Tooltip, Legend, CategoryScale,
   LinearScale, PointElement, LineElement, Title,
@@ -27,7 +28,7 @@ const initialProfile = {
   enrollmentNo: "23CSE67",
   department: "Computer Science Engineering",
   Batch:2023,
-  avatarUrl: "src/assets/student_avatar_male.jpg",
+  avatarUrl: studentAvatar,
 };
 
 const initialActivities = [
