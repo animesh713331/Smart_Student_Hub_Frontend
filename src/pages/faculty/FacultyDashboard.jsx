@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from "react";
 import facultyAvatar from '../../assets/faculty_profile_pic.jpg';
 import studentAvatarM from '../../assets/Student_avatar_male.jpg';
-import studentAvatarF from '../../assets/student_avatar.jpg'
+import studentAvatarF from '../../assets/student_avatar.jpg';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
 import { Bar, Doughnut, Line } from "react-chartjs-2";
 import {
   Chart as ChartJS,
@@ -70,7 +72,8 @@ const FacultyDashboard = () => {
   const [selectedActivity, setSelectedActivity] = useState(null);
   const [selectedPastEvent, setSelectedPastEvent] = useState(null);
   const [isDarkMode, setIsDarkMode] = useState(true);
-  
+  const { logout } = useAuth();
+  const navigate = useNavigate();
   // Data states
   const [pendingApprovals, setPendingApprovals] = useState(initialPendingApprovals);
   const [events, setEvents] = useState(initialEvents);
@@ -85,6 +88,11 @@ const FacultyDashboard = () => {
     setSelectedActivity(null);
   };
   
+  const handleLogout = () => {
+        logout();
+        navigate('/login'); 
+    };
+
   const handleBulkAction = (selectedIds, action) => {
     console.log(`Activities ${[...selectedIds]} have been ${action}.`);
     setPendingApprovals(current => current.filter(a => !selectedIds.has(a.id)));
@@ -134,7 +142,7 @@ const FacultyDashboard = () => {
 
   return (
     <div className={`min-h-screen ${isDarkMode ? 'bg-[#120c18] text-white' : 'bg-gray-100 text-gray-800'} font-sans flex transition-colors`}>
-      <Sidebar activeView={activeView} setActiveView={setActiveView} isDarkMode={isDarkMode} />
+      <Sidebar activeView={activeView} setActiveView={setActiveView} isDarkMode={isDarkMode} onLogout={handleLogout}/>
       <div className="flex-1 flex flex-col">
           <Header isDarkMode={isDarkMode} setIsDarkMode={setIsDarkMode} />
           <main className="flex-1 p-8 overflow-y-auto">
@@ -159,7 +167,8 @@ const FacultyDashboard = () => {
 
 
 // --- Main Layout Components (Sidebar, Header) ---
-const Sidebar = ({ activeView, setActiveView, isDarkMode }) => {
+// --- Replace your entire old Sidebar component with this ---
+const Sidebar = ({ activeView, setActiveView, isDarkMode, onLogout }) => {
     const navItems = [
         { id: 'dashboard', label: 'Dashboard', icon: '🏠' },
         { id: 'analytics', label: 'Department Analytics', icon: '📊' },
@@ -167,7 +176,9 @@ const Sidebar = ({ activeView, setActiveView, isDarkMode }) => {
         { id: 'past-events', label: 'Past Events', icon: '📜' },
         { id: 'students', label: 'Student Portfolios', icon: '👥' },
     ];
-    const handleLogout = () => { window.location.href = '/login'; };
+
+    // The incorrect handleLogout function has been REMOVED from here.
+
     return (
         <aside className={`w-64 ${isDarkMode ? 'bg-[#1a1122] border-[#362348]' : 'bg-white border-gray-200'} flex flex-col p-4 border-r transition-colors`}>
             <div className="flex items-center gap-3 p-2 mb-8">
@@ -189,7 +200,8 @@ const Sidebar = ({ activeView, setActiveView, isDarkMode }) => {
                         <p className={`text-xs ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>{facultyProfile.department}</p>
                     </div>
                 </div>
-                <button onClick={handleLogout} className={`w-full text-center mt-2 ${isDarkMode ? 'bg-[#362348]' : 'bg-gray-200'} py-2 rounded-lg hover:bg-red-600 hover:text-white transition-colors`}>Logout</button>
+                {/* This button now calls the function passed in via props */}
+                <button onClick={onLogout} className={`w-full text-center mt-2 ${isDarkMode ? 'bg-[#362348]' : 'bg-gray-200'} py-2 rounded-lg hover:bg-red-600 hover:text-white transition-colors`}>Logout</button>
             </div>
         </aside>
     );

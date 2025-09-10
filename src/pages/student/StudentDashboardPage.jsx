@@ -1,4 +1,7 @@
 import React, { useState, useEffect } from "react";
+import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
 import { Pie, Line } from "react-chartjs-2";
 import portfolioQrImage from '../../assets/web_portfolio_qr.png';
 import studentAvatarM from '../../assets/Student_avatar_male.jpg';
@@ -86,6 +89,12 @@ const leaderboardData = [
 
 // --- Main Component ---
 const StudentDashboardPage = () => {
+  const navigate = useNavigate();
+  const { logout } = useAuth(); 
+  const handleLogout = () => {
+        logout(); 
+        navigate('/login');
+    };
   const [activities, setActivities] = useState(initialActivities);
   const [notifications, setNotifications] = useState(initialNotifications);
   const [showSubmissionModal, setShowSubmissionModal] = useState(false);
@@ -167,7 +176,7 @@ const StudentDashboardPage = () => {
   };
   
   const scrollToSection = (id) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-  const handleLogout = () => { window.location.href = '/login'; };
+//   const handleLogout = () => { window.location.href = '/login'; };
   
   const pieData = {
     labels: ["Technical", "Social", "Sports"],
@@ -272,9 +281,9 @@ const PortfolioSection = ({ onDownloadPDF, profile, isDarkMode, isDownloadingPdf
                             <CertCard title="AI Workshop Certificate" date="2024-05-10" isDarkMode={isDarkMode}/>
                             <CertCard title="Hackathon Participation" date="2024-06-01" isDarkMode={isDarkMode} />
                         </div>
-                        <a href="/verify" className={`inline-block mt-6 px-5 py-3 rounded-lg font-bold hover:scale-105 transition border ${isDarkMode ? 'bg-[#1a1122] border-[#4d3267]' : 'bg-gray-200 border-gray-300'}`}>
+                        <Link href="/verify" className={`inline-block mt-6 px-5 py-3 rounded-lg font-bold hover:scale-105 transition border ${isDarkMode ? 'bg-[#1a1122] border-[#4d3267]' : 'bg-gray-200 border-gray-300'}`}>
                             🔍 Verify on Blockchain
-                        </a>
+                        </Link>
                     </div>
                 </div>
                 <div className="flex flex-col items-center justify-center text-center">
