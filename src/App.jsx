@@ -1,3 +1,5 @@
+// src/App.jsx - Fully Corrected
+
 import React from "react";
 import {
   BrowserRouter as Router,
@@ -8,21 +10,19 @@ import {
 } from "react-router-dom";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 
-// Import all the page components with correct paths
+// Corrected import paths for all pages
 import LoginPage from "./pages/auth/LoginPage";
 import RegistrationPage from "./pages/auth/RegistrationPage";
 import StudentDashboardPage from "./pages/student/StudentDashboardPage";
 import FacultyDashboard from "./pages/faculty/FacultyDashboard";
 import AdminDashboard from "./pages/admin/AdminDashboard";
-// import RecruiterPortal from "./pages/recruiter/RecruiterPortal";
-import Verify from "./pages/Verify";
+import Verify from "./pages/student/Verify"; // The corrected path
 
 // A component to protect routes based on user role
 function PrivateRoute({ allowedRoles }) {
   const { role } = useAuth();
   
   // If user has the allowed role, show the page. Otherwise, redirect to login.
-  // The <Outlet /> component renders the child route element.
   return allowedRoles.includes(role) ? <Outlet /> : <Navigate to="/login" />;
 }
 
@@ -30,19 +30,22 @@ function App() {
   return (
     <Router>
       <Routes>
-        {/* Public Routes accessible to everyone */}
+        {/* Public Routes */}
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegistrationPage />} />
-        <Route path="/verify" element={<Verify />} />
         
-        {/* Redirect the base URL ("/") to the login page */}
+        {/* The Verify route is now also protected, which makes sense */}
+        {/* If you want it to be public, move it outside the PrivateRoute block */}
+        
+        {/* Redirect root to login */}
         <Route path="/" element={<Navigate to="/login" />} />
 
         {/* --- Protected Routes --- */}
         
-        {/* Student Route */}
+        {/* Student Routes */}
         <Route element={<PrivateRoute allowedRoles={["student"]} />}>
           <Route path="/student" element={<StudentDashboardPage />} />
+          <Route path="/verify" element={<Verify />} /> 
         </Route>
         
         {/* Faculty Route */}
@@ -54,20 +57,15 @@ function App() {
         <Route element={<PrivateRoute allowedRoles={["admin"]} />}>
           <Route path="/admin" element={<AdminDashboard />} />
         </Route>
-
-        {/* TPO/Recruiter Route
-        <Route element={<PrivateRoute allowedRoles={["tpo"]} />}>
-          <Route path="/recruiter" element={<RecruiterPortal />} />
-        </Route> */}
         
-        {/* A catch-all route to redirect any unknown paths back to login */}
+        {/* Catch-all route */}
         <Route path="*" element={<Navigate to="/login" />} />
       </Routes>
     </Router>
   );
 }
 
-
+// AppWrapper remains the same
 export default function AppWrapper() {
     return (
         <AuthProvider>
@@ -75,4 +73,3 @@ export default function AppWrapper() {
         </AuthProvider>
     );
 }
-
