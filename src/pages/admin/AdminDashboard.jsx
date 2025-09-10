@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react";
 import adminAvatar from '../../assets/admin_profile_pic.jpg';
-import GECVLogo from '../../assets/GECV_Logo.png'; // Using a local logo
 import { Line, Pie, Bar } from "react-chartjs-2";
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
@@ -123,7 +122,6 @@ const Sidebar = ({ activeView, setActiveView, isDarkMode, onLogout }) => {
     return (
         <aside className={`w-64 flex flex-col p-4 border-r transition-colors ${isDarkMode ? 'bg-[#1a1122] border-[#362348]' : 'bg-white border-gray-200'}`}>
             <div className="flex items-center gap-3 p-2 mb-8">
-                <img src={GECVLogo} alt="Logo" className="h-10 w-10 rounded-md" />
                 <h1 className="text-xl font-bold">Admin Portal</h1>
             </div>
             <nav className="flex-1 space-y-2">
