@@ -1,0 +1,20 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary-color: #3713ec;
+}
+
+
+body {
+  background: linear-gradient(120deg, #141122, #1a1433);
+  font-family: 'Manrope', sans-serif;
+}
+
+.glassmorphism {
+  background: rgba(20, 17, 34, 0.6);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(41, 35, 72, 0.5);
+}
