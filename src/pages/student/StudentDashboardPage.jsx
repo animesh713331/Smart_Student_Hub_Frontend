@@ -281,7 +281,8 @@ const PortfolioSection = ({ onDownloadPDF, profile, isDarkMode, isDownloadingPdf
                             <CertCard title="AI Workshop Certificate" date="2024-05-10" isDarkMode={isDarkMode}/>
                             <CertCard title="Hackathon Participation" date="2024-06-01" isDarkMode={isDarkMode} />
                         </div>
-                        <Link href="/verify" className={`inline-block mt-6 px-5 py-3 rounded-lg font-bold hover:scale-105 transition border ${isDarkMode ? 'bg-[#1a1122] border-[#4d3267]' : 'bg-gray-200 border-gray-300'}`}>
+                        {/* --- THIS IS THE CORRECTED LINE --- */}
+                        <Link to="/verify" className={`inline-block mt-6 px-5 py-3 rounded-lg font-bold hover:scale-105 transition border ${isDarkMode ? 'bg-[#1a1122] border-[#4d3267]' : 'bg-gray-200 border-gray-300'}`}>
                             🔍 Verify on Blockchain
                         </Link>
                     </div>
