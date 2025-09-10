@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from "react";
 import facultyAvatar from '../../assets/faculty_profile_pic.jpg';
+import studentAvatarM from '../../assets/Student_avatar_male.jpg';
+import studentAvatarF from '../../assets/student_avatar.jpg'
 import { Bar, Doughnut, Line } from "react-chartjs-2";
 import {
   Chart as ChartJS,
@@ -33,9 +35,9 @@ const initialPendingApprovals = [
     { id: 3, student: "Ananya Singh", activity: "Social Service Camp", date: "2025-07-25", aiConfidence: 65, docUrl: "https://placehold.co/600x400/261933/ffffff?text=NGO_Letter.pdf" },
 ];
 const initialMentees = [
-    { id: 101, name: "Aditya Kumar", progress: 85, avatar: "src/assets/student_avatar_male.jpg" },
-    { id: 102, name: "Rahul Verma", progress: 60, avatar: "src/assets/student_avatar_male.jpg" },
-    { id: 103, name: "Ananya Singh", progress: 72, avatar: "src/assets/student_avatar.jpg" },
+    { id: 101, name: "Aditya Kumar", progress: 85, avatar: studentAvatarM},
+    { id: 102, name: "Rahul Verma", progress: 60, avatar:  studentAvatarM},
+    { id: 103, name: "Ananya Singh", progress: 72, avatar: studentAvatarF },
 ];
 const initialEvents = [
     { id: 1, title: "Effective Teaching Strategies Workshop", date: "2025-07-15", venue: "Room 203", status: "Completed", category: "Workshop" },
