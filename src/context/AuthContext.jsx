@@ -1,5 +1,5 @@
 import React, { createContext, useContext } from 'react';
-import useLocalStorage from '../hooks/useLocalStorage'; // ✅ Correct import
+import useLocalStorage from '../hooks/useLocalStorage';
 
 const AuthContext = createContext(null);
 
@@ -9,7 +9,7 @@ export function AuthProvider({ children }) {
   const role = currentUser ? currentUser.role : null;
 
   const login = (userData) => {
-    setCurrentUser(userData); // ✅ Store full user object
+    setCurrentUser(userData); 
   };
 
   const logout = () => {

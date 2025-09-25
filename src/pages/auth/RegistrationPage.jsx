@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
 
-// A helper function to read a file as a Base64 Data URL for storing in localStorage
 const readFileAsDataURL = (file) => {
     return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -11,7 +11,7 @@ const readFileAsDataURL = (file) => {
     });
 };
 
-// Sub-component for the Student Registration Form
+
 const StudentForm = ({ onRegister }) => (
     <form onSubmit={onRegister} className="grid grid-cols-1 gap-y-4">
         <div className="relative">
@@ -39,12 +39,12 @@ const StudentForm = ({ onRegister }) => (
                 <option className="text-white" value="Electronics and Communication Engineering">Electronics and Communication Engineering</option>
             </select>
             <select name="batch" defaultValue="" required className="form-select w-full appearance-none rounded-lg border-0 bg-[#292348] bg-[image:var(--select-button-svg)] bg-right-2 bg-no-repeat p-3 text-sm text-[#9b92c9] focus:ring-2 focus:ring-inset focus:ring-[var(--primary-color)] transition">
-                <option className="text-white" value="1">2022</option>
-                <option className="text-white" value="2">2023</option>
-                <option className="text-white" value="3">2024</option>
-                <option className="text-white" value="4">2025</option>
-                <option className="text-white" value="5">2026</option>
-                <option className="text-white" value="6">2027</option>
+                <option className="text-white" value="2022">2022</option>
+                <option className="text-white" value="2023">2023</option>
+                <option className="text-white" value="2024">2024</option>
+                <option className="text-white" value="2025">2025</option>
+                <option className="text-white" value="2026">2026</option>
+                <option className="text-white" value="2027">2027</option>
             </select>
         </div>
         <div className="relative">
@@ -81,6 +81,7 @@ const FacultyForm = ({ onRegister }) => (
 export default function RegistrationPage() {
     const [userType, setUserType] = useState('student');
     const navigate = useNavigate();
+    const { logout } = useAuth(); // ✅ MOVED TO THE CORRECT LOCATION
 
     const handleRegister = async (e) => {
         e.preventDefault();
@@ -125,6 +126,9 @@ export default function RegistrationPage() {
         localStorage.setItem('users', JSON.stringify(users));
 
         alert("Registration successful! Please log in.");
+        
+        logout();
+
         navigate("/login");
     };
 
@@ -151,4 +155,3 @@ export default function RegistrationPage() {
         </div>
     );
 }
-
